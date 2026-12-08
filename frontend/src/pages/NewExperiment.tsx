@@ -8,6 +8,7 @@ import Cards from '../components/ui/Cards'
 import Tabs from '../components/ui/Tabs'
 import Button from '../components/ui/Button'
 import Table from '../components/ui/Table'
+import JsonUpload from '../components/ui/JsonUpload'
 import { BeakerIcon, CloudArrowUpIcon, SparklesIcon, ArrowRightIcon, TrashIcon, MinusCircleIcon } from '@heroicons/react/24/outline'
 
 interface Variation {
@@ -190,12 +191,12 @@ export default function NewExperiment() {
         }))
     ]
 
-    // Data preview columns
-    // const previewColumns = [
+    const handleFileUpload = (data: unknown) => {
+        console.log("Uploaded JSON:", data);
 
-    // ]
-    console.log(metrics);
-    console.log(variations);
+        // TODO: Validate and populate your experiment data
+    };
+
     return (
         <div className="flex flex-col">
             <div className="flex gap-6 pb-16">
@@ -290,11 +291,7 @@ export default function NewExperiment() {
                                     label: 'Upload JSON',
                                     content: (
                                         <div>
-                                            <CloudArrowUpIcon className="h-10 w-10 text-purple-500 justify-self-center" />
-                                            <p>Drop your JSON file here </p>
-                                            <p className="text-sm text-gray-400">
-                                                or click to <Link to="" className="text-purple-500 hover:text-purple-400">browse</Link>
-                                            </p>
+                                            <JsonUpload fileUpload={handleFileUpload} />
                                         </div>
                                     ),
                                 },
